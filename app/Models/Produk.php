@@ -15,4 +15,7 @@ class Produk extends Model {
         'stok',
         'foto'
     ];
+    public function detailTransaksi() {
+    return $this->hasMany(\App\Models\DetailTransaksi::class, 'produk_id');
+    }
 }

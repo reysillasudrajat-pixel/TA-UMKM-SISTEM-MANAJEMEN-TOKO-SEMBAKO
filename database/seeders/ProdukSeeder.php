@@ -11,33 +11,42 @@ class ProdukSeeder extends Seeder
     {
         Produk::create([
             'nama_produk' => 'Indomie Goreng',
-            'harga' => 3500,
-            'stok' => 100
+            'kategori'    => 'Makanan',
+            'harga'       => 3500,
+            'harga_beli'  => 2500,
+            'stok'        => 100
         ]);
 
         Produk::create([
             'nama_produk' => 'Aqua Botol',
-            'harga' => 4000,
-            'stok' => 80
+            'kategori'    => 'Minuman',
+            'harga'       => 4000,
+            'harga_beli'  => 2800,
+            'stok'        => 80
         ]);
 
         Produk::create([
             'nama_produk' => 'Teh Pucuk',
-            'harga' => 5000,
-            'stok' => 60
+            'kategori'    => 'Minuman',
+            'harga'       => 5000,
+            'harga_beli'  => 3500,
+            'stok'        => 60
         ]);
 
         Produk::create([
             'nama_produk' => 'Roti Coklat',
-            'harga' => 7000,
-            'stok' => 50
+            'kategori'    => 'Makanan',
+            'harga'       => 7000,
+            'harga_beli'  => 5000,
+            'stok'        => 50
         ]);
 
         Produk::create([
             'nama_produk' => 'Susu Ultra',
-            'harga' => 8000,
-            'stok' => 40
+            'kategori'    => 'Minuman',
+            'harga'       => 8000,
+            'harga_beli'  => 6000,
+            'stok'        => 40
         ]);
     }
 }
-

@@ -20,7 +20,6 @@ class DashboardController extends Controller {
 
         // QUERY TRANSAKSI
         $query = Transaksi::query();
-
         if ($tanggal) {
             $query->whereDate('created_at', $tanggal);
         }
@@ -48,7 +47,6 @@ class DashboardController extends Controller {
 
         $laporan = $laporanQuery->get();
 
-        // HITUNG KEUNTUNGAN REAL: (harga_jual - harga_beli) * jumlah_terjual
         $totalKeuntungan = 0;
         foreach ($laporan as $l) {
             if ($l->produk) {
@@ -66,6 +64,20 @@ class DashboardController extends Controller {
         $stokMenipis = Produk::where('stok', '>', 0)->where('stok', '<=', 10)->get();
         $stokHabis   = Produk::where('stok', '<=', 0)->get();
 
+        // ── DATA GRAFIK 30 HARI (3 grafik terpisah) ──────────────────────────
+        $grafikData = Transaksi::select(
+                DB::raw('DATE(transaksis.created_at) as tanggal'),
+                DB::raw('COUNT(DISTINCT transaksis.id) as jumlah_transaksi'),
+                DB::raw('SUM(transaksis.total_harga) as pendapatan'),
+                DB::raw('SUM((produks.harga - produks.harga_beli) * detail_transaksis.jumlah) as keuntungan')
+            )
+            ->join('detail_transaksis', 'transaksis.id', '=', 'detail_transaksis.transaksi_id')
+            ->join('produks', 'detail_transaksis.produk_id', '=', 'produks.id')
+            ->where('transaksis.created_at', '>=', now()->subDays(29)->startOfDay())
+            ->groupBy('tanggal')
+            ->orderBy('tanggal')
+            ->get();
+
         return view('dashboard', compact(
             'total',
             'jumlah',
@@ -73,7 +85,8 @@ class DashboardController extends Controller {
             'laporan',
             'totalKeuntungan',
             'stokMenipis',
-            'stokHabis'
+            'stokHabis',
+            'grafikData'
         ));
     }
 }

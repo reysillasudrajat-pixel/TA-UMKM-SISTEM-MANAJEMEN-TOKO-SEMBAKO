@@ -7,6 +7,7 @@ use App\Http\Controllers\TransaksiController;
 use App\Models\Produk;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\LaporanController;
 
 /* HALAMAN AWAL */
 Route::get('/', function () {
@@ -47,10 +48,12 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/user/update/{id}', [UserController::class, 'update'])->name('user.update');
     Route::get('/user/delete/{id}', [UserController::class, 'destroy'])->name('user.delete');
 
-    Route::get('/laporan', function () {
-        if (auth()->user()->role !== 'admin') abort(403);
-        return view('laporan');
-    })->name('laporan');
+    // Laporan (termasuk keuangan)
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan');
+    Route::post('/laporan/keuangan/store', [LaporanController::class, 'storeKeuangan'])->name('laporan.keuangan.store');
+    Route::post('/laporan/keuangan/update/{id}', [LaporanController::class, 'updateKeuangan'])->name('laporan.keuangan.update');
+    Route::get('/laporan/keuangan/delete/{id}', [LaporanController::class, 'deleteKeuangan'])->name('laporan.keuangan.delete');
+    Route::get('/laporan/download', [LaporanController::class, 'download'])->name('laporan.download');
 });
 
 require __DIR__.'/auth.php';

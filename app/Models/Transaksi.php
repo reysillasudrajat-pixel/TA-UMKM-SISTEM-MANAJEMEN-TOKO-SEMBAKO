@@ -12,6 +12,7 @@ class Transaksi extends Model
     protected $table = 'transaksis';
 
     protected $fillable = [
+        'user_id',
         'total_harga',
         'bayar',
         'kembalian'
@@ -20,6 +21,11 @@ class Transaksi extends Model
     /* RELASI KE DETAIL TRANSAKSI */
     public function detailTransaksi() {
         return $this->hasMany(\App\Models\DetailTransaksi::class);
+    }
+
+    /* RELASI KE USER (KASIR YANG MELAYANI) */
+    public function user() {
+        return $this->belongsTo(\App\Models\User::class);
     }
 
     /* FORMAT RUPIAH OTOMATIS */

@@ -284,6 +284,9 @@ input { width:100%; padding:8px; border-radius:6px; margin-bottom:15px; box-sizi
                 <a href="/user" class="menu {{ request()->is('user') ? 'active' : '' }}">
                     <i class="bi bi-people"></i> User
                 </a>
+                <a href="/laporan" class="menu {{ request()->is('laporan') ? 'active' : '' }}">
+                    <i class="bi bi-bar-chart"></i> Laporan
+                </a>
             @endif
 
             <form method="POST" action="{{ route('logout') }}">

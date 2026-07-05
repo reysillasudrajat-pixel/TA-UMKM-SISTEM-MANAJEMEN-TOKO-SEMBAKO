@@ -24,6 +24,7 @@ class TransaksiController extends Controller {
 
         // SIMPAN TRANSAKSI
         $transaksi = Transaksi::create([
+            'user_id'     => auth()->id(),
             'total_harga' => $request->total,
             'bayar'       => $request->bayar,
             'kembalian'   => $request->bayar - $request->total,

@@ -96,6 +96,7 @@ table td { padding: 4px 0; }
     <h2>♥ MINI STORE ♥</h2>
     <p>ID Struk : {{ $transaksi->id }}</p>
     <p>No : TRX-{{ str_pad($transaksi->id, 4, '0', STR_PAD_LEFT) }}</p>
+    <p>Kasir : {{ $transaksi->user->username ?? '-' }}</p>
 </div>
 
 <hr class="divider">
